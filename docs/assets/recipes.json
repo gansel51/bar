@@ -1,6 +1,9 @@
 {
   "manhattan": {
     "name": "Manhattan",
+    "menu": "classics",
+    "type": "whiskey",
+    "icon": "🥃",
     "ingredients": [
       "2 oz Bourbon or Rye",
       "3/4 oz Sweet Vermouth",
@@ -17,6 +20,9 @@
   },
   "whiskey-sour": {
     "name": "Whiskey Sour",
+    "menu": "classics",
+    "type": "whiskey",
+    "icon": "🥃",
     "ingredients": [
       "2 oz Bourbon",
       "3/4 oz Lemon juice",
@@ -36,6 +42,9 @@
   },
   "old-fashioned": {
     "name": "Old Fashioned",
+    "menu": "classics",
+    "type": "whiskey",
+    "icon": "🥃",
     "ingredients": [
       "2 oz Bourbon or Rye",
       "1/4 oz demerara syrup",
@@ -53,6 +62,9 @@
   },
   "gin-tonic": {
     "name": "Gin and Tonic",
+    "menu": "classics",
+    "type": "gin",
+    "icon": "🍸",
     "ingredients": [
       "2 oz Gin",
       "4 oz Tonic water",
@@ -68,6 +80,9 @@
   },
   "tom-collins": {
     "name": "Tom Collins",
+    "menu": "classics",
+    "type": "gin",
+    "icon": "🍸",
     "ingredients": [
       "2 oz Gin",
       "1 oz Lemon juice",
@@ -86,6 +101,9 @@
   },
   "gin-fizz": {
     "name": "Gin Fizz",
+    "menu": "classics",
+    "type": "gin",
+    "icon": "🍸",
     "ingredients": [
       "2 oz Gin",
       "1 oz Lemon juice",
@@ -104,6 +122,9 @@
   },
   "negroni": {
     "name": "Negroni",
+    "menu": "classics",
+    "type": "gin",
+    "icon": "🍸",
     "ingredients": [
       "1 oz Gin",
       "1 oz Campari",
@@ -120,6 +141,9 @@
   },
   "gin-rickey": {
     "name": "Gin Rickey",
+    "menu": "classics",
+    "type": "gin",
+    "icon": "🍸",
     "ingredients": [
       "2 oz Gin",
       "1 oz Lime juice",
@@ -136,6 +160,9 @@
   },
   "dark-stormy": {
     "name": "Dark and Stormy",
+    "menu": "classics",
+    "type": "rum",
+    "icon": "🍹",
     "ingredients": [
       "2 oz Dark rum (preferably Gosling's Black Seal)",
       "4 oz Ginger beer",
@@ -152,6 +179,9 @@
   },
   "mojito": {
     "name": "Mojito",
+    "menu": "classics",
+    "type": "rum",
+    "icon": "🍹",
     "ingredients": [
       "2 oz Light rum",
       "3/4 oz Fresh lime juice",
@@ -171,6 +201,9 @@
   },
   "daiquiri": {
     "name": "Daiquiri",
+    "menu": "classics",
+    "type": "rum",
+    "icon": "🍹",
     "ingredients": [
       "2 oz Light rum",
       "3/4 oz Fresh lime juice",
@@ -187,6 +220,9 @@
   },
   "margarita": {
     "name": "Margarita",
+    "menu": "classics",
+    "type": "tequila-mezcal",
+    "icon": "🍸",
     "ingredients": [
       "2 oz Tequila",
       "1 oz Fresh lime juice",
@@ -205,6 +241,9 @@
   },
   "oaxacan-old-fashioned": {
     "name": "Oaxacan Old Fashioned",
+    "menu": "classics",
+    "type": "tequila-mezcal",
+    "icon": "🍸",
     "ingredients": [
       "1.5 oz Tequila Reposado",
       "1/2 oz Mezcal",
@@ -222,6 +261,9 @@
   },
   "under-volcano": {
     "name": "Under the Volcano",
+    "menu": "classics",
+    "type": "tequila-mezcal",
+    "icon": "🍸",
     "ingredients": [
       "1 oz Mezcal",
       "1 oz Amaro Nonnino",
@@ -237,6 +279,9 @@
   },
   "moscow-mule": {
     "name": "Moscow Mule",
+    "menu": "classics",
+    "type": "vodka",
+    "icon": "🍸",
     "ingredients": [
       "2 oz Vodka",
       "4 oz Ginger beer",
@@ -253,6 +298,9 @@
   },
   "vodka-martini": {
     "name": "Vodka Martini",
+    "menu": "classics",
+    "type": "vodka",
+    "icon": "🍸",
     "ingredients": [
       "2.5 oz Vodka",
       "1/2 oz Dry vermouth",
@@ -268,6 +316,9 @@
   },
   "aperol-spritz": {
     "name": "Aperol Spritz",
+    "menu": "classics",
+    "type": "other",
+    "icon": "🍸",
     "ingredients": [
       "3 oz Prosecco",
       "2 oz Aperol",
@@ -284,6 +335,9 @@
   },
   "grasshopper": {
     "name": "Grasshopper",
+    "menu": "classics",
+    "type": "other",
+    "icon": "🍸",
     "ingredients": [
       "1.5 oz Heavy cream",
       "1 oz Crème de menthe",
@@ -301,6 +355,9 @@
   },
   "martini": {
     "name": "Martini",
+    "menu": "classics",
+    "type": "gin",
+    "icon": "🍸",
     "ingredients": [
       "3 oz Gin",
       "1/2 oz Dry vermouth",
@@ -316,6 +373,9 @@
   },
   "mezcal-sour": {
     "name": "Smoked Mezcal Sour",
+    "menu": "seasonal",
+    "type": "tequila-mezcal",
+    "icon": "🍸",
     "ingredients": [
       "1 oz Tequila Reposado",
       "1/2 oz Mezcal",
@@ -337,6 +397,9 @@
   },
   "orange-margarita": {
     "name": "Orange Margarita",
+    "menu": "seasonal",
+    "type": "tequila-mezcal",
+    "icon": "🍸",
     "ingredients": [
       "1.5 oz Tequila",
       "3/4 oz Cointreau",
@@ -359,6 +422,9 @@
   },
   "blackberry-bramble": {
     "name": "Blackberry Bramble",
+    "menu": "seasonal",
+    "type": "gin",
+    "icon": "🍸",
     "ingredients": [
       "2 oz Gin",
       "3/4 oz Lemon juice",
@@ -379,6 +445,9 @@
   },
   "ginger-gin-fizz": {
     "name": "Ginger Gin Fizz",
+    "menu": "seasonal",
+    "type": "gin",
+    "icon": "🍸",
     "ingredients": [
       "2 oz Gin",
       "1/2 oz Lime juice",
@@ -396,6 +465,9 @@
   },
   "blackberry-whiskey-sour": {
     "name": "Blackberry Sour",
+    "menu": "seasonal",
+    "type": "whiskey",
+    "icon": "🥃",
     "ingredients": [
       "1.5 oz Bourbon",
       "3/4 oz Honey syrup",
@@ -417,6 +489,9 @@
   },
   "honeysuckle": {
     "name": "Honeysuckle",
+    "menu": "seasonal",
+    "type": "rum",
+    "icon": "🍹",
     "ingredients": [
       "2 oz White rum",
       "3/4 oz Honey syrup",
@@ -433,6 +508,9 @@
   },
   "paper-plane": {
     "name": "Paper Plane",
+    "menu": "classics",
+    "type": "whiskey",
+    "icon": "🥃",
     "ingredients": [
       "3/4 oz Bourbon",
       "3/4 oz Aperol",
@@ -449,6 +527,9 @@
   },
   "paloma": {
     "name": "Paloma",
+    "menu": "classics",
+    "type": "tequila-mezcal",
+    "icon": "🍸",
     "ingredients": [
       "2 oz Tequila",
       "1/2 oz Fresh lime juice",
@@ -465,6 +546,9 @@
   },
   "penicillin": {
     "name": "Penicillin",
+    "menu": "classics",
+    "type": "whiskey",
+    "icon": "🥃",
     "ingredients": [
       "2 oz Blended Scotch",
       "3/4 oz Fresh lemon juice",
@@ -483,6 +567,9 @@
   },
   "sidecar": {
     "name": "Sidecar",
+    "menu": "classics",
+    "type": "brandy",
+    "icon": "🥃",
     "ingredients": [
       "2 oz Cognac",
       "3/4 oz Cointreau",
@@ -501,6 +588,9 @@
   },
   "white-russian": {
     "name": "White Russian",
+    "menu": "classics",
+    "type": "vodka",
+    "icon": "🍸",
     "ingredients": [
       "2 oz Vodka",
       "1 oz Kahlua",
@@ -517,6 +607,9 @@
   },
   "cosmopolitan": {
     "name": "Cosmopolitan",
+    "menu": "classics",
+    "type": "vodka",
+    "icon": "🍸",
     "ingredients": [
       "1.5 oz Vodka",
       "1 oz Cointreau",
@@ -534,6 +627,9 @@
   },
   "lemon-drop": {
     "name": "Lemon Drop",
+    "menu": "classics",
+    "type": "vodka",
+    "icon": "🍸",
     "ingredients": [
       "2 oz Vodka",
       "3/4 oz Cointreau",
@@ -553,6 +649,9 @@
   },
   "amaro-sour": {
     "name": "Amaro Sour",
+    "menu": "classics",
+    "type": "other",
+    "icon": "🍸",
     "ingredients": [
       "2 oz Amaro (Nonnino, Meletti, or Sfumato)",
       "1 oz Fresh lemon juice",
@@ -573,6 +672,9 @@
   },
   "last-word": {
     "name": "Last Word",
+    "menu": "classics",
+    "type": "gin",
+    "icon": "🍸",
     "ingredients": [
       "3/4 oz Gin",
       "3/4 oz Green Chartreuse",
@@ -589,6 +691,9 @@
   },
   "sfumato-last-word": {
     "name": "Sfumato Last Word",
+    "menu": "classics",
+    "type": "gin",
+    "icon": "🍸",
     "ingredients": [
       "3/4 oz Gin",
       "3/4 oz Amaro Sfumato",
@@ -605,6 +710,9 @@
   },
   "mezcal-mule": {
     "name": "Mezcal Mule",
+    "menu": "classics",
+    "type": "tequila-mezcal",
+    "icon": "🍸",
     "ingredients": [
       "2 oz Mezcal",
       "1/2 oz Fresh lime juice",
@@ -621,6 +729,9 @@
   },
   "el-presidente": {
     "name": "El Presidente",
+    "menu": "classics",
+    "type": "rum",
+    "icon": "🍹",
     "ingredients": [
       "1.5 oz White rum",
       "3/4 oz Dry vermouth",
@@ -638,6 +749,9 @@
   },
   "gimlet": {
     "name": "Gimlet",
+    "menu": "classics",
+    "type": "gin",
+    "icon": "🍸",
     "ingredients": [
       "2.5 oz Gin",
       "3/4 oz Fresh lime juice",
@@ -654,6 +768,9 @@
   },
   "black-manhattan": {
     "name": "Black Manhattan",
+    "menu": "classics",
+    "type": "whiskey",
+    "icon": "🥃",
     "ingredients": [
       "2 oz Rye or Bourbon",
       "1 oz Amaro (Averna traditional, or Nonnino/Meletti)",
@@ -671,6 +788,9 @@
   },
   "rob-roy": {
     "name": "Rob Roy",
+    "menu": "classics",
+    "type": "whiskey",
+    "icon": "🥃",
     "ingredients": [
       "2 oz Scotch whisky",
       "1 oz Sweet vermouth",
@@ -687,6 +807,9 @@
   },
   "white-lady": {
     "name": "White Lady",
+    "menu": "classics",
+    "type": "gin",
+    "icon": "🍸",
     "ingredients": [
       "2 oz Gin",
       "3/4 oz Cointreau",
@@ -704,6 +827,9 @@
   },
   "bijou": {
     "name": "Bijou",
+    "menu": "classics",
+    "type": "gin",
+    "icon": "🍸",
     "ingredients": [
       "1 oz Gin",
       "1 oz Sweet vermouth",
@@ -721,6 +847,9 @@
   },
   "tipperary": {
     "name": "Tipperary",
+    "menu": "classics",
+    "type": "whiskey",
+    "icon": "🥃",
     "ingredients": [
       "1.5 oz Irish whiskey",
       "1 oz Sweet vermouth",
@@ -738,6 +867,9 @@
   },
   "champs-elysees": {
     "name": "Champs-Élysées",
+    "menu": "classics",
+    "type": "brandy",
+    "icon": "🥃",
     "ingredients": [
       "1.5 oz Cognac",
       "1/2 oz Green Chartreuse",
@@ -756,6 +888,9 @@
   },
   "persian-garden": {
     "name": "Persian Garden",
+    "menu": "pomegranate",
+    "type": "spritz",
+    "icon": "🍾",
     "ingredients": [
       "1/2 oz Campari",
       "1 oz St. Germain",
@@ -776,6 +911,9 @@
   },
   "foreign-lands": {
     "name": "Foreign Lands",
+    "menu": "pomegranate",
+    "type": "sherry",
+    "icon": "🍸",
     "ingredients": [
       "1 oz Lustau East India Sherry",
       "3/4 oz Campari",
@@ -792,6 +930,9 @@
   },
   "persephone": {
     "name": "Persephone",
+    "menu": "pomegranate",
+    "type": "tequila",
+    "icon": "🍸",
     "ingredients": [
       "1.5 oz Reposado tequila",
       "3/4 oz St. Germain",
@@ -809,6 +950,9 @@
   },
   "japanese-highball": {
     "name": "Red Thread of Fate",
+    "menu": "pomegranate",
+    "type": "whiskey",
+    "icon": "🥃",
     "ingredients": [
       "2 oz Japanese whisky",
       "1/2 oz Pomegranate juice",

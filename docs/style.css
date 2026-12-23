@@ -1,19 +1,19 @@
-/* Fonts */
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Open+Sans:wght@300;400;600&display=swap');
 
-/* Variables */
 :root {
   --main-bg: #121212;
   --card-bg: #1f1f1f;
   --header-bg: #000;
   --text-color: #f5f5dc;
+  --muted-color: #ccc;
   --accent-color: #c9a227;
-  --gold: gold; /* Make sure this is present */
+  --gold: gold;
   --border-color: #333;
-  --transition-speed: 0.3s;
+  --speed: 0.3s;
 }
 
-/* Global Styles */
+/* ---------- Base ---------- */
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -21,7 +21,6 @@
 }
 
 body {
-  margin: 0;
   background-color: var(--main-bg);
   color: var(--text-color);
   font-family: 'Open Sans', sans-serif;
@@ -31,20 +30,117 @@ body {
   flex-direction: column;
 }
 
-/* Header & Navigation */
+main {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2em;
+  flex: 1;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 0.5em;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 2.5em;
+  text-align: center;
+  margin-bottom: 1em;
+  padding-bottom: 0.5em;
+  position: relative;
+}
+
+h1:not(.hero)::after,
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background-color: var(--accent-color);
+}
+
+.section-title {
+  position: relative;
+  display: table;
+  margin: 0 auto 1.5rem;
+  padding-bottom: 10px;
+  text-align: center;
+}
+
+main > p + .section-title {
+  margin-top: 2.5rem;
+}
+
+.section-title::after {
+  width: 60px;
+  height: 2px;
+}
+
+ul {
+  list-style: none;
+}
+
+ul li {
+  padding: 0.5em 0;
+  font-size: 1.1em;
+}
+
+main a:not(.btn, .stat-card),
+footer a {
+  color: var(--accent-color);
+}
+
+main a:not(.btn, .stat-card):hover,
+footer a:hover {
+  color: var(--gold);
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ---------- Header and navigation ---------- */
+
+/* The negative offset lets the logo scroll away while the links stay put. */
 header {
+  --logo-size: 120px;
   background-color: var(--header-bg);
-  padding: 1.5em 1em;
+  padding: 1.5rem 1rem 1rem;
   text-align: center;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
   position: sticky;
-  top: 0;
+  top: calc(-1.5rem - var(--logo-size));
   z-index: 100;
-  transition: all var(--transition-speed) ease;
 }
 
-header.scrolled {
-  padding: 0.8em 1em;
+.seal-logo {
+  display: block;
+  width: var(--logo-size);
+  height: var(--logo-size);
+  margin: 0 auto;
+  transition: transform var(--speed) ease;
+}
+
+.seal-logo:hover {
+  transform: rotate(5deg);
 }
 
 nav {
@@ -62,7 +158,7 @@ nav a {
   text-transform: uppercase;
   font-size: 0.9em;
   position: relative;
-  transition: color var(--transition-speed) ease;
+  transition: color var(--speed) ease;
 }
 
 nav a:hover {
@@ -77,7 +173,7 @@ nav a::after {
   bottom: -5px;
   left: 0;
   background-color: var(--accent-color);
-  transition: width var(--transition-speed) ease;
+  transition: width var(--speed) ease;
 }
 
 nav a:hover::after,
@@ -85,208 +181,10 @@ nav a.active::after {
   width: 100%;
 }
 
-/* Main Content */
-main {
-  padding: 2em;
-  max-width: 1200px;
-  margin: 0 auto;
-  flex: 1;
-}
+/* ---------- Footer ---------- */
 
-h1,
-h2,
-h3,
-h4 {
-  font-family: 'Playfair Display', serif;
-  margin-bottom: 0.5em;
-  line-height: 1.2;
-}
-
-h1 {
-  font-size: 2.5em;
-  text-align: center;
-  margin-bottom: 1em;
-  position: relative;
-  padding-bottom: 0.5em;
-}
-
-h1::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 80px;
-  height: 3px;
-  background-color: var(--accent-color);
-}
-
-ul {
-  list-style-type: none;
-  padding: 0;
-}
-
-ul li {
-  padding: 0.5em 0;
-  font-size: 1.1em;
-}
-
-/* Cocktail Cards */
-section.cocktail-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 2em;
-  margin-top: 2em;
-}
-
-div.cocktail {
-  background-color: var(--card-bg);
-  border: 1px solid var(--border-color);
-  padding: 1.5em;
-  border-radius: 10px;
-  text-align: left;
-  position: relative;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-  transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-}
-
-div.cocktail:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
-}
-
-div.cocktail h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.5em;
-  margin-bottom: 0.8em;
-  color: var(--accent-color);
-  border-bottom: 1px solid var(--border-color);
-  padding-bottom: 0.5em;
-}
-
-div.cocktail p {
-  font-size: 1em;
-  line-height: 1.6;
-  flex-grow: 1;
-}
-
-span.icon {
-  position: absolute;
-  top: 1em;
-  right: 1em;
-  font-size: 1.8em;
-  opacity: 0.8;
-  transition: transform var(--transition-speed) ease;
-}
-
-div.cocktail:hover span.icon {
-  transform: rotate(-10deg);
-}
-
-/* Spirit Categories */
-.spirits-category {
-  display: block;
-  width: 100%;
-  min-width: 100%;
-  margin-bottom: 2rem;
-  position: relative;
-}
-
-.spirits-category h2 {
-  color: var(--accent-color);
-  border-bottom: 1px solid var(--border-color);
-  padding-bottom: 0.5rem;
-  margin-top: 2rem;
-  margin-bottom: 1rem;
-}
-
-.beverage-item {
-  width: 100%;
-  min-width: 100%;
-  margin-bottom: 1.5rem;
-  position: relative;
-  left: 0;
-}
-
-.beverage-item h3 {
-  font-size: 1.3em;
-  margin-left: 0;
-  position: relative;
-  color: var(--gold); /* Add gold color to subcategory headings */
-  padding-bottom: 0.25rem;
-}
-
-.beverage-item ul {
-  display: block;
-  width: 100%;
-}
-
-.beverage-item ul li {
-  display: block;
-  width: 100%;
-  white-space: normal;
-  word-wrap: break-word;
-  text-align: left;
-  padding: 0.5rem 0;
-  position: relative;
-  margin-left: 1.5rem;
-  box-sizing: border-box;
-}
-
-/* Prevent shift when filtering */
-section.spirits-category, 
-section.beer-category {
-  display: block !important;
-  min-width: 100%;
-}
-
-section.beer-category h2 {
-  color: var(--accent-color);
-  border-bottom: 1px solid var(--border-color);
-  padding-bottom: 0.5rem;
-  margin-top: 2rem;
-  margin-bottom: 1rem;
-}
-
-/* Use CSS Grid to prevent wrapping and maintain fixed width */
-@media (min-width: 768px) {
-  .beverage-item ul {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.5rem;
-  }
-}
-
-/* Logos */
-.hero-logo {
-  display: block;
-  max-width: 500px;
-  margin: 1em auto;
-  transition: transform var(--transition-speed) ease;
-}
-
-.hero-logo:hover {
-  transform: scale(1.02);
-}
-
-.seal-logo {
-  display: block;
-  max-width: 120px;
-  margin: 0.5em auto;
-  transition: transform var(--transition-speed) ease;
-}
-
-.seal-logo:hover {
-  transform: rotate(5deg);
-}
-
-/* Footer */
 footer {
   background-color: var(--header-bg);
-  color: var(--text-color);
   text-align: center;
   padding: 1.5em;
   margin-top: 3em;
@@ -294,7 +192,40 @@ footer {
   box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.5);
 }
 
-/* Filter Controls */
+/* ---------- Search and filters ---------- */
+
+.search-bar {
+  display: flex;
+  width: 500px;
+  max-width: 100%;
+  margin: 1em auto 2em;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.8em 1.2em;
+  border: 1px solid var(--border-color);
+  border-radius: 50px;
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  font: inherit;
+}
+
+/* Only the shopping list still has a separate search button. */
+.search-input:not(:last-child) {
+  border-radius: 50px 0 0 50px;
+}
+
+.search-btn {
+  background-color: var(--accent-color);
+  color: var(--main-bg);
+  border: none;
+  border-radius: 0 50px 50px 0;
+  min-width: 60px;
+  cursor: pointer;
+}
+
 .filter-controls {
   display: flex;
   justify-content: center;
@@ -310,13 +241,9 @@ footer {
   padding: 0.5em 1em;
   border-radius: 50px;
   cursor: pointer;
-  transition: all var(--transition-speed) ease;
-  font-family: 'Open Sans', sans-serif;
-}
-
-.filter-btn:hover {
-  background-color: var(--gold);
-  color: var(--main-bg);
+  font: inherit;
+  font-size: 0.85rem;
+  transition: background-color var(--speed) ease, color var(--speed) ease;
 }
 
 .filter-btn.active {
@@ -324,157 +251,163 @@ footer {
   color: var(--main-bg);
 }
 
-.filter-btn.active:hover {
+.filter-btn:hover {
   background-color: var(--gold);
-}
-
-/* Search Bar */
-.search-bar {
-  display: flex;
-  width: 500px;
-  margin: 1em auto 2em;
-  position: relative;
-  z-index: 5;
-  max-width: 100%;
-  box-sizing: border-box;
-  flex-shrink: 0; /* Prevent shrinking */
-}
-
-.search-container {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-  margin: 1em 0 2em;
-}
-
-.search-input {
-  flex: 1;
-  padding: 0.8em 1em;
-  border: none;
-  border-radius: 50px 0 0 50px;
-  background-color: var(--card-bg);
-  color: var(--text-color);
-  font-family: 'Open Sans', sans-serif;
-  border: 1px solid var(--border-color);
-  transition: all var(--transition-speed) ease;
-}
-
-.search-btn {
-  background-color: var(--accent-color);
   color: var(--main-bg);
-  border: none;
-  border-radius: 0 50px 50px 0;
-  padding: 0 1.5em;
-  cursor: pointer;
-  transition: all var(--transition-speed) ease;
-  min-width: 60px;
-  flex-shrink: 0;
 }
 
-/* Info Tooltip */
-.info-tooltip {
+.availability-filter {
+  border: 1px dashed var(--accent-color);
+}
+
+.empty-message {
+  text-align: center;
+  color: var(--muted-color);
+}
+
+/* ---------- Cards ---------- */
+
+.cocktail-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 2em;
+  margin-top: 2em;
+}
+
+.cocktail {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  padding: 1.5em;
+  border-radius: 10px;
   position: relative;
-  cursor: pointer;
-  margin-left: 0.5em;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  transition: transform var(--speed) ease, box-shadow var(--speed) ease;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.cocktail:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.cocktail h2 {
+  width: 100%;
+  font-size: 1.5em;
+  margin-bottom: 0.8em;
+  color: var(--accent-color);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0 1.6em 0.5em 0;
+}
+
+.cocktail p {
+  flex-grow: 1;
+  margin-bottom: 1.5rem;
+}
+
+.icon {
+  position: absolute;
+  top: 0.7em;
+  right: 0.8em;
+  font-size: 1.8em;
+  line-height: 1.2;
+  opacity: 0.8;
+  transition: transform var(--speed) ease;
+}
+
+.cocktail:hover .icon {
+  transform: rotate(-10deg);
+}
+
+.bullet-list {
+  list-style: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.bullet-list li {
+  margin-bottom: 0.25rem;
+  padding: 0 0 0.5em;
+  line-height: 1.4;
+}
+
+.instructions-list {
+  padding-left: 2rem;
+}
+
+.instructions-list li {
+  margin-bottom: 0.5rem;
+  padding-left: 0.25rem;
+  line-height: 1.4;
+}
+
+.instructions-list li::marker {
+  color: var(--accent-color);
+  font-weight: 600;
+}
+
+/* ---------- Spirits, beer and wine lists ---------- */
+
+.spirits-category {
+  margin-bottom: 2rem;
+}
+
+.spirits-category h2 {
+  color: var(--accent-color);
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.5rem;
+  margin: 2rem 0 1rem;
+}
+
+.beverage-item {
+  margin-bottom: 1.5rem;
+}
+
+.beverage-item h3 {
+  font-size: 1.3em;
+  color: var(--gold);
+}
+
+.beverage-item li,
+.beverage-item p {
+  margin-left: 1.5rem;
+}
+
+.beverage-notes {
+  color: var(--muted-color);
   font-size: 0.9em;
 }
 
-.info-tooltip::after {
-  content: 'i';
+/* ---------- Unavailable items ---------- */
+
+.out-badge {
   display: inline-block;
-  width: 18px;
-  height: 18px;
-  background-color: var(--accent-color);
-  color: var(--main-bg);
-  border-radius: 50%;
-  text-align: center;
-  line-height: 18px;
-  font-weight: bold;
-}
-
-.tooltip-content {
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  transform: translateX(-50%) translateY(10px);
-  background-color: var(--card-bg);
-  padding: 1em;
-  border-radius: 5px;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-  width: 200px;
-  z-index: 10;
-  opacity: 0;
-  visibility: hidden;
-  transition: all var(--transition-speed) ease;
-}
-
-.info-tooltip:hover .tooltip-content {
-  opacity: 1;
-  visibility: visible;
-  transform: translateX(-50%) translateY(0);
-}
-
-/* Buttons */
-.btn {
-  display: inline-block;
-  background-color: var(--accent-color);
-  color: var(--main-bg);
-  border: none;
-  padding: 0.8em 1.5em;
+  margin-left: 0.6em;
+  padding: 0.15em 0.6em;
+  border: 1px solid currentColor;
   border-radius: 50px;
-  cursor: pointer;
-  text-decoration: none;
-  font-weight: bold;
-  transition: all var(--transition-speed) ease;
-  text-align: center;
+  color: var(--text-color);
+  font: 600 0.75rem/1.4 'Open Sans', sans-serif;
+  text-transform: uppercase;
+  vertical-align: middle;
 }
 
-.btn:hover {
-  background-color: var(--gold);
-  transform: translateY(-2px);
+.unavailable {
+  opacity: 0.6;
 }
 
-.btn-outline {
-  background-color: transparent;
-  border: 2px solid var(--accent-color);
-  color: var(--accent-color);
-}
+/* ---------- Homebrew ---------- */
 
-.btn-outline:hover {
-  background-color: var(--accent-color);
-  color: var(--main-bg);
-}
-
-/* Container */
-.container {
-  max-width: 1200px;
-  width: 100%;
-  margin: 0 auto;
-  padding: 0 1rem;
-  min-width: 1000px; /* Set a minimum width to prevent shrinking */
-  overflow-x: auto; /* Allow horizontal scrolling if needed on very small screens */
-  box-sizing: border-box;
-}
-
-@media (max-width: 1100px) {
-  .container {
-    min-width: 90%; /* On smaller screens, use percentage but still maintain width */
-  }
-}
-
-.container > * {
-  width: 100%;
-}
-
-/* Homebrew Specific */
 .brew-stats {
+  width: 100%;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-around;
   background-color: rgba(0, 0, 0, 0.2);
   padding: 1em;
   border-radius: 5px;
   margin: 1em 0;
-  flex-wrap: wrap;
 }
 
 .brew-stat {
@@ -493,155 +426,139 @@ footer {
   text-transform: uppercase;
 }
 
-/* Modal */
-.modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.8);
+.flavor-profile {
   display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 1000;
-  opacity: 0;
-  visibility: hidden;
-  transition: all var(--transition-speed) ease;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
 }
 
-.modal-overlay.active {
-  opacity: 1;
-  visibility: visible;
+.flavor-tag {
+  border: 1px solid var(--border-color);
+  border-radius: 50px;
+  padding: 0.15em 0.8em;
+  font-size: 0.85rem;
 }
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-block;
+  background-color: var(--accent-color);
+  color: var(--main-bg);
+  border: 2px solid var(--accent-color);
+  padding: 0.7em 1.4em;
+  border-radius: 50px;
+  cursor: pointer;
+  text-decoration: none;
+  font: inherit;
+  font-weight: bold;
+  text-align: center;
+  transition: background-color var(--speed) ease, transform var(--speed) ease;
+}
+
+.btn-small {
+  font-size: 0.85rem;
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--accent-color);
+}
+
+.btn:hover {
+  background-color: var(--gold);
+  color: var(--main-bg);
+  transform: translateY(-2px);
+}
+
+/* ---------- Details popup ---------- */
 
 .modal-content {
+  margin: auto;
   background-color: var(--main-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
   padding: 2em;
   border-radius: 10px;
   max-width: 600px;
   width: 90%;
   max-height: 90vh;
   overflow-y: auto;
-  position: relative;
-  transform: translateY(20px);
-  transition: all var(--transition-speed) ease;
+}
+
+.modal-content::backdrop {
+  background-color: rgba(0, 0, 0, 0.8);
 }
 
 .modal-content h2 {
   color: var(--accent-color);
+  padding-right: 1.5em;
 }
 
-.modal-overlay.active .modal-content {
-  transform: translateY(0);
+.modal-content h3 {
+  color: var(--gold);
+}
+
+.recipe-description {
+  font-style: italic;
+  margin: 1.5rem 0;
 }
 
 .modal-close {
   position: absolute;
-  top: 1em;
-  right: 1em;
+  top: 0.6em;
+  right: 0.6em;
+  width: 1.8em;
+  height: 1.8em;
   background: none;
   border: none;
   font-size: 1.5em;
+  line-height: 1;
   color: var(--text-color);
   cursor: pointer;
-  transition: color var(--transition-speed) ease;
 }
 
 .modal-close:hover {
   color: var(--accent-color);
 }
 
-/* Responsive Design */
-@media (max-width: 768px) {
-  section.cocktail-list {
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  }
+/* ---------- Home page ---------- */
 
-  h1 {
-    font-size: 2em;
-  }
-
-  .hero-logo {
-    max-width: 90%;
-  }
+.hero {
+  margin: 0;
+  padding: 0;
 }
 
-/* For very small screens, make the nav horizontal scrollable */
-@media (max-width: 480px) {
-  section.cocktail-list {
-    grid-template-columns: 1fr;
-  }
-
-  nav {
-    display: flex;
-    flex-direction: row;
-    overflow-x: auto;
-    white-space: nowrap;
-    -webkit-overflow-scrolling: touch;
-    padding-bottom: 0.25rem;
-    justify-content: center;
-    width: 100%;
-    padding-left: 0;
-    margin-top: 0.25rem;
-  }
-  
-  nav a {
-    flex-shrink: 0;
-    margin: 0 0.5rem;
-    padding: 0.25rem 0.5rem;
-  }
-
-  main {
-    padding: 1em;
-  }
-
-  h1 {
-    font-size: 1.8em;
-  }
-
-  .search-bar {
-    width: 100%;
-    max-width: 500px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .search-input {
-    width: auto;
-  }
-
-  .search-btn {
-    width: auto;
-  }
-
-  .brew-stats {
-    flex-direction: column;
-  }
+.hero-logo {
+  display: block;
+  width: 500px;
+  max-width: 90%;
+  height: auto;
+  margin: 0 auto 1rem;
 }
 
-/* Stats styling - card-based layout */
+.home-section {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.home-section p {
+  margin-bottom: 1rem;
+}
+
+.menu-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
 .library-stats {
   text-align: center;
   margin: 3rem auto 1.5rem;
-}
-
-.library-stats h2 {
-  margin-bottom: 1.5rem;
-  font-family: 'Playfair Display', serif;
-  position: relative;
-  display: inline-block;
-}
-
-.library-stats h2::after {
-  content: '';
-  position: absolute;
-  bottom: -10px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 60px;
-  height: 2px;
-  background-color: var(--accent-color);
 }
 
 .stats-container {
@@ -657,9 +574,10 @@ footer {
   border-radius: 10px;
   padding: 2rem;
   min-width: 180px;
-  text-align: center;
+  color: var(--text-color);
+  text-decoration: none;
   box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
-  transition: all var(--transition-speed) ease;
+  transition: transform var(--speed) ease, border-color var(--speed) ease;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -667,13 +585,15 @@ footer {
 
 .stat-card:hover {
   transform: translateY(-10px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
   border-color: var(--accent-color);
 }
 
-.stat-card i {
+.stat-icon,
+.stat-card > svg,
+.stat-card > i {
   font-size: 2.5rem;
-  color: var(--gold); /* Change from accent-color to gold */
+  line-height: 1.2;
+  color: var(--gold);
   margin-bottom: 1rem;
 }
 
@@ -682,208 +602,125 @@ footer {
   font-size: 2.75rem;
   font-weight: 700;
   margin-bottom: 0.5rem;
-  color: var(--gold); /* Change from white to gold */
+  color: var(--gold);
   line-height: 1;
 }
 
 .stat-label {
-  font-size: 1rem;
   font-weight: 600;
-  color: var(--text-color);
   text-transform: uppercase;
   letter-spacing: 1px;
 }
 
 .stats-note {
   font-style: italic;
-  color: #ccc;
+  color: var(--muted-color);
   font-size: 0.95rem;
   max-width: 600px;
   margin: 1rem auto 0;
 }
 
+.housepour {
+  max-width: 800px;
+  margin: 4rem auto 0;
+  padding: 2rem;
+  text-align: center;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+}
+
+.housepour h2 {
+  color: var(--accent-color);
+}
+
+.store-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.store-badges img {
+  display: block;
+  height: 48px;
+}
+
+
+.fine-print {
+  margin-top: 0.5rem;
+  color: var(--muted-color);
+  font-size: 0.85rem;
+}
+
+/* ---------- Phones and small tablets ---------- */
+
 @media (max-width: 768px) {
+  header {
+    --logo-size: 60px;
+    padding: 0.5rem 0;
+    top: calc(-0.5rem - var(--logo-size));
+  }
+
+  /* One row that scrolls sideways. "safe" keeps the first link reachable. */
+  nav {
+    flex-wrap: nowrap;
+    justify-content: safe center;
+    overflow-x: auto;
+    white-space: nowrap;
+    margin-top: 0;
+    padding: 0.25rem 0.5rem 0.5rem;
+    position: relative;
+  }
+
+  nav a {
+    flex-shrink: 0;
+    font-size: 0.8rem;
+    margin: 0 0.25rem;
+    padding: 0.5rem;
+  }
+
+  nav a::after {
+    bottom: 0;
+  }
+
+  main {
+    padding: 1.5em 1em;
+  }
+
+  h1 {
+    font-size: 1.8em;
+  }
+
+  .search-bar {
+    margin: 1rem auto;
+  }
+
+  .filter-controls {
+    gap: 0.5rem;
+    margin: 1rem 0;
+  }
+
   .stats-container {
     flex-direction: column;
     align-items: center;
     gap: 1.5rem;
   }
-  
+
   .stat-card {
     width: 80%;
     max-width: 300px;
   }
-}
 
-#main-header {
-  background-color: var(--header-bg);
-  transition: all var(--transition-speed) ease;
-}
-
-#main-header.scrolled {
-  padding: 0.8em 1em;
-  background-color: var(--header-bg);
-}
-
-/* Loading Spinner */
-.loading {
-  text-align: center;
-  padding: 2rem;
-}
-
-.loading-spinner {
-  display: inline-block;
-  width: 50px;
-  height: 50px;
-  border: 3px solid rgba(201, 162, 39, 0.3);
-  border-radius: 50%;
-  border-top-color: var(--accent-color);
-  animation: spin 1s ease-in-out infinite;
-  margin-bottom: 1rem;
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-/* Recipe Modal Styling */
-.recipe-content {
-  margin-top: 1.5rem;
-}
-
-.recipe-description {
-  font-style: italic;
-  margin-bottom: 1.5rem;
-  line-height: 1.6;
-}
-
-.recipe-details {
-  margin-top: 1rem;
-}
-
-.recipe-details h3 {
-  color: var(--gold);
-}
-
-/* Ingredients bullets styling */
-.bullet-list {
-  list-style-type: disc;
-  padding-left: 1.5rem;
-  margin-bottom: 1.5rem;
-}
-
-.bullet-list li {
-  margin-bottom: 0.25rem; /* Reduced from 0.5rem */
-  padding-top: 0;
-  line-height: 1.4; /* Tighter line height */
-}
-
-/* Instructions indentation and styling */
-.instructions-list {
-  padding-left: 2rem;
-  margin-bottom: 1.5rem;
-}
-
-.instructions-list li {
-  margin-bottom: 0.5rem; /* Reduced from 0.75rem */
-  padding-left: 0.25rem; /* Reduced from 0.5rem */
-  line-height: 1.4; /* Tighter line height */
-}
-
-/* Align the numbers with text */
-.instructions-list li::marker {
-  color: var(--accent-color);
-  font-weight: 600;
-}
-
-/* Mobile-specific styles */
-@media (max-width: 768px) {
-  /* Make navbar less noticeable on mobile */
-  header#main-header {
-    padding: 0.5rem;
-    background-color: rgba(0, 0, 0, 0.8); /* Slightly transparent background */
-  }
-  
-  header#main-header nav {
-    padding: 0.25rem 0;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    white-space: nowrap;
-    display: flex;
-    justify-content: center;
-    margin-top: 0;
-  }
-  
-  header#main-header nav a {
-    padding: 0.25rem 0.5rem;
-    font-size: 0.8rem;
-    margin: 0 0.25rem;
-  }
-  
-  .seal-logo {
-    max-height: 35px; /* Smaller logo on mobile */
-    max-width: 60px;
-    margin: 0.25rem auto;
-  }
-  
-  /* Align filter buttons properly on mobile */
-  .filter-controls {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.5rem;
-    margin: 1rem 0;
-  }
-  
-  .filter-btn {
-    margin: 0.25rem;
-    min-width: 80px;
-    font-size: 0.9rem;
-    padding: 0.35rem 0.75rem;
-  }
-  
-  /* Improve search bar on mobile */
-  .search-bar {
-    margin: 1rem 0;
-  }
-  
-  .search-input {
-    width: calc(100% - 40px);
+  .housepour {
+    padding: 1.5rem 1rem;
   }
 }
 
-/* About Section */
-.about-section .about-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.about-text {
-  max-width: 800px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.about-text h2 {
-  position: relative;
-  display: inline-block;
-  margin-bottom: 1.5rem;
-}
-
-.about-text h2::after {
-  content: '';
-  position: absolute;
-  bottom: -10px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 60px;
-  height: 2px;
-  background-color: var(--accent-color);
-}
-
-.about-text p {
-  margin-bottom: 1rem;
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }

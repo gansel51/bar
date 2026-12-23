@@ -19,10 +19,10 @@
       "American Ale Yeast"
     ],
     "process": [
-      "Mashed at 152\u00b0F for 60 minutes",
+      "Mashed at 152°F for 60 minutes",
       "Boiled for 60 minutes with hop additions at 60, 15, 5, and 0 minutes",
       "Dry-hopped with Citra and Cascade for 9 days",
-      "Fermented at 74\u00b0F",
+      "Fermented at 74°F",
       "Bottle conditioned for 2 weeks"
     ],
     "description": "A flirtatious fusion of American Pale Ale and West Coast IPA, Kama Citra is the session IPA that knows how to keep things interesting. Bold Citra hops take the lead, mingling with the classic Cascade and Centennial for a tropical, citrusy punch that dances across your palate.",
@@ -51,12 +51,12 @@
       "Hefeweizen Yeast"
     ],
     "process": [
-      "Mashed at 152\u00b0F for 60 minutes",
+      "Mashed at 152°F for 60 minutes",
       "Boiled for 60 minutes with hop additions at 60 and 15 minutes",
-      "Fermented at 68\u00b0F",
+      "Fermented at 68°F",
       "Bottle conditioned for 2 weeks"
     ],
-    "description": "[Out of Stock] Take a sip and you're transported straight to a Bavarian Bier Hall. This medium-bodied hefe is a tribute to tradition\u2014rich with yeasty, wheat malt character and a smooth finish.",
+    "description": "Take a sip and you're transported straight to a Bavarian Bier Hall. This medium-bodied hefe is a tribute to tradition—rich with yeasty, wheat malt character and a smooth finish.",
     "flavor_tags": [
       "Banana",
       "Clove",
@@ -64,6 +64,7 @@
       "Creamy"
     ],
     "main_grain": "Wheat",
-    "style": "Hefeweizen"
+    "style": "Hefeweizen",
+    "available": false
   }
 }

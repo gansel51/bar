@@ -27,7 +27,7 @@
         "type": "beer american craft",
         "items": [
           {
-            "name": "Wicked Weed Imperial Perni Haze",
+            "name": "Imperial Perni Haze",
             "notes": "Imperial IPA, 8.5% ABV, Wicked Weed Brewing Co., North Carolina"
           },
           {
@@ -35,15 +35,38 @@
             "notes": "Hazy IPA, 6.3% ABV, Wicked Weed Brewing Co., North Carolina"
           },
           {
+            "name": "Juicy Machine",
+            "notes": "IPA, 7.1% ABV, Treehouse Brewing Co., Charlton, MA"
+          },
+          {
+            "name": "Cloud Machine",
+            "notes": "Double IPA, 8.4% ABV, Treehouse Brewing Co., Charlton, MA"
+          },
+          {
+            "name": "The Prodigal Haze Part IX",
+            "notes": "Triple IPA, 9% ABV, Treehouse Brewing Co., Charlton, MA"
+          },
+          {
+            "name": "Massive Treat",
+            "notes": "Triple IPA, 9.2% ABV, Treehouse Brewing Co., Charlton, MA"
+          },
+          {
             "name": "Pliny The Younger",
             "notes": "Triple IPA, 10.25% ABV, Russian River Brewing Co., California"
+          },
+          {
+            "name": "Evolution of Citra, Part Six",
+            "notes": "Quadruple IPA, 11% ABV, Treehouse Brewing Co., Charlton, MA"
           }
         ]
       },
       {
         "name": "Made in House",
         "type": "beer american craft",
-        "custom_html": "<p>Check out our <a href=\"homebrew.html\">Homebrew page</a> to see what's brewing in Chelsea!</p>"
+        "note": {
+          "text": "See what's brewing in Chelsea on our homebrew page.",
+          "href": "homebrew.html"
+        }
       }
     ]
   },
@@ -87,8 +110,27 @@
       }
     ]
   },
+  "seltzer": {
+    "title": "Seltzer",
+    "categories": [
+      {
+        "name": "NUTRL",
+        "type": "seltzer",
+        "items": [
+          {
+            "name": "Strawberry",
+            "notes": "Vodka Seltzer, 4.5% ABV, Missouri"
+          },
+          {
+            "name": "Lime",
+            "notes": "Vodka Seltzer, 4.5% ABV, Missouri"
+          }
+        ]
+      }
+    ]
+  },
   "wine": {
-    "title": "Wine",
+    "title": "Wines",
     "categories": [
       {
         "name": "Red",
@@ -97,6 +139,14 @@
           {
             "name": "2019 Clos Puy Arnaud",
             "notes": "14% ABV, Bordeaux"
+          },
+          {
+            "name": "2022 Copper Bear Cabernet Sauvignon",
+            "notes": "14.9% ABV, Napa"
+          },
+          {
+            "name": "2022 Chris Hamilton",
+            "notes": "14% ABV, Napa"
           }
         ]
       }
