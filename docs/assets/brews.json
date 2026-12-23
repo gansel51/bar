@@ -25,13 +25,7 @@
       "Fermented at 74°F",
       "Bottle conditioned for 2 weeks"
     ],
-    "description": "A flirtatious fusion of American Pale Ale and West Coast IPA, Kama Citra is the session IPA that knows how to keep things interesting. Bold Citra hops take the lead, mingling with the classic Cascade and Centennial for a tropical, citrusy punch that dances across your palate.",
-    "flavor_tags": [
-      "Tropical",
-      "Citrus",
-      "Balanced",
-      "Smooth"
-    ],
+    "description": "Somewhere between an American pale ale and a West Coast IPA. Mostly Citra, with Cascade and Centennial behind it. Tropical and citrusy.",
     "main_hop": "Citra",
     "style": "IPA"
   },
@@ -56,13 +50,7 @@
       "Fermented at 68°F",
       "Bottle conditioned for 2 weeks"
     ],
-    "description": "Take a sip and you're transported straight to a Bavarian Bier Hall. This medium-bodied hefe is a tribute to tradition—rich with yeasty, wheat malt character and a smooth finish.",
-    "flavor_tags": [
-      "Banana",
-      "Clove",
-      "Wheat",
-      "Creamy"
-    ],
+    "description": "Medium-bodied, with plenty of wheat malt and yeast. Banana and clove.",
     "main_grain": "Wheat",
     "style": "Hefeweizen",
     "available": false

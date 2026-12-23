@@ -5,78 +5,31 @@
   const HOUSEPOUR_URL = 'https://oaklandlabs.app/housepour/';
 
   const NAV = [
-    ['index.html', 'Bar Menu'],
-    ['beer.html', 'Beer and Wine'],
-    ['classics.html', 'Classic Cocktails'],
-    ['seasonal.html', 'Seasonal Cocktails'],
-    ['pomegranate.html', 'Pomegranate Tasting'],
-    ['spirits.html', 'Spirits List'],
-    ['homebrew.html', 'Homebrewing'],
+    ['index.html', 'Home'],
+    ['classics.html', 'Classics'],
+    ['seasonal.html', 'Seasonal'],
+    ['spirits.html', 'Spirits'],
+    ['beer.html', 'Beer & Wine'],
+    ['homebrew.html', 'Homebrew'],
   ];
 
-  // Filters are [type in the JSON, button label].
+  // Section headings on the classics page, in order: [type in recipes.json, heading].
+  const COCKTAIL_TYPES = [
+    ['whiskey', 'Whiskey'],
+    ['gin', 'Gin'],
+    ['rum', 'Rum'],
+    ['tequila-mezcal', 'Tequila & Mezcal'],
+    ['vodka', 'Vodka'],
+    ['brandy', 'Brandy'],
+    ['other', 'Other'],
+  ];
+
   const PAGES = {
     home: { file: 'index.html', render: renderHome },
-    classics: {
-      file: 'classics.html',
-      render: renderCocktails,
-      groupByType: true,
-      filters: [
-        ['whiskey', 'Whiskey'],
-        ['gin', 'Gin'],
-        ['rum', 'Rum'],
-        ['tequila-mezcal', 'Agave'],
-        ['vodka', 'Vodka'],
-        ['brandy', 'Brandy'],
-        ['other', 'Other'],
-      ],
-    },
-    seasonal: {
-      file: 'seasonal.html',
-      render: renderCocktails,
-      filters: [
-        ['whiskey', 'Whiskey'],
-        ['gin', 'Gin'],
-        ['rum', 'Rum'],
-        ['tequila-mezcal', 'Agave'],
-      ],
-    },
-    pomegranate: {
-      file: 'pomegranate.html',
-      render: renderCocktails,
-      filters: [
-        ['sherry', 'Sherry'],
-        ['spritz', 'Spritz'],
-        ['tequila', 'Tequila'],
-        ['whiskey', 'Whiskey'],
-      ],
-    },
-    spirits: {
-      file: 'spirits.html',
-      render: renderList,
-      data: 'spirits',
-      placeholder: 'Search spirits...',
-      filters: [
-        ['whiskey', 'Whiskey'],
-        ['gin', 'Gin'],
-        ['rum', 'Rum'],
-        ['tequila-mezcal', 'Agave'],
-        ['other', 'Other'],
-      ],
-    },
-    beer: {
-      file: 'beer.html',
-      render: renderList,
-      data: 'beverages',
-      placeholder: 'Search drinks...',
-      filters: [
-        ['beer', 'Beer'],
-        ['cider', 'Cider'],
-        ['rtd', 'Ready to Drink'],
-        ['seltzer', 'Seltzer'],
-        ['wine', 'Wine'],
-      ],
-    },
+    classics: { file: 'classics.html', render: renderClassics },
+    seasonal: { file: 'seasonal.html', render: renderSeasonal },
+    spirits: { file: 'spirits.html', render: (root) => renderList(root, 'spirits', true) },
+    beer: { file: 'beer.html', render: (root) => renderList(root, 'beverages', false) },
     homebrew: { file: 'homebrew.html', render: renderBrews },
   };
 
@@ -87,7 +40,6 @@
     const node = document.createElement(tag);
     for (const [key, value] of Object.entries(attrs || {})) {
       if (key.startsWith('on')) node.addEventListener(key.slice(2), value);
-      else if (value === true) node.setAttribute(key, '');
       else if (value !== false && value != null) node.setAttribute(key, value);
     }
     node.append(...children.flat().filter((child) => child != null && child !== false));
@@ -95,14 +47,25 @@
   }
 
   const isOut = (item) => item.available === false;
-  const outBadge = (item) => isOut(item) && el('span', { class: 'out-badge' }, 'Out');
-  const outClass = (item) => (isOut(item) ? ' unavailable' : '');
-  const bullets = (items) => el('ul', { class: 'bullet-list' }, items.map((i) => el('li', {}, i)));
-  const steps = (items) => el('ol', { class: 'instructions-list' }, items.map((i) => el('li', {}, i)));
+  const outLabel = (item) => isOut(item) && el('span', { class: 'out-label' }, ' (out)');
+  const listItems = (items) => items.map((item) => el('li', {}, item));
 
   // Lowercase and drop accents, so "creme" finds "Crème".
   const normalize = (text) =>
     text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+  // "3/4 oz Fresh lemon juice" becomes "lemon juice". Garnishes are left out.
+  function shortIngredients(ingredients) {
+    return ingredients
+      .filter((item) => !/garnish|twist|wedge|wheel|cherry|\brim|salt|optional/i.test(item))
+      .map((item) =>
+        item
+          .replace(/\s*\([^)]*\)/g, '')
+          .replace(/^[\d\s./-]*(oz|dash(es)?|barspoon)?\s+(?=\S)/i, '')
+          .replace(/^fresh /i, ''),
+      )
+      .join(', ');
+  }
 
   async function load(name) {
     const response = await fetch(`assets/${name}.json`);
@@ -113,82 +76,71 @@
   /* ---------- Header and footer ---------- */
 
   function renderChrome(file) {
-    const nav = el(
-      'nav',
-      { 'aria-label': 'Menus' },
-      NAV.map(([href, label]) =>
-        el('a', { href, class: href === file && 'active', 'aria-current': href === file && 'page' }, label),
-      ),
-    );
+    const home = file === 'index.html';
     document.body.prepend(
       el(
         'header',
-        { id: 'main-header' },
-        el('img', {
-          src: 'images/logo-seal-240.webp', alt: 'The Tipsy Griffin', class: 'seal-logo', width: 120, height: 120,
-        }),
-        nav,
+        { class: home && 'no-logo' },
+        // The home page shows the full logo instead.
+        !home && el('img', { src: 'images/logo-seal-240.webp', alt: 'The Tipsy Griffin', class: 'seal-logo' }),
+        el(
+          'nav',
+          { 'aria-label': 'Menus' },
+          NAV.map(([href, label]) =>
+            el('a', { href, class: href === file && 'active', 'aria-current': href === file && 'page' }, label),
+          ),
+        ),
       ),
     );
-    // On phones the nav scrolls sideways, so start with the current page in view.
-    const active = nav.querySelector('.active');
-    if (active) nav.scrollLeft = active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2;
-
     document.body.append(
       el(
         'footer',
         {},
-        el('p', {}, `© ${new Date().getFullYear()} Griffin Ansel | The Tipsy Griffin`),
-        el('p', { class: 'disclaimer' }, 'Please drink responsibly.'),
+        el('p', {}, 'Please drink responsibly.'),
         el('p', {}, 'Stock your own bar with ', el('a', { href: HOUSEPOUR_URL }, 'Housepour'), ', an app I built.'),
+        el('p', {}, `© ${new Date().getFullYear()} Griffin Ansel`),
       ),
     );
   }
 
   /* ---------- Search and filters ---------- */
 
-  // entries: [{ node, types, text, out }]. onChange runs after each update.
-  function renderControls(root, page, entries, onChange) {
-    const state = { type: 'all', hideOut: false };
-    const empty = el('p', { class: 'empty-message', role: 'status' });
-
+  // sections: [{ title, node }]. entries: [{ node, section, text, out }].
+  function renderControls(root, sections, entries) {
+    let current = null;
+    let hidingOut = false;
+    const empty = el('p', { class: 'message', role: 'status' });
     const input = el('input', {
-      type: 'search',
-      class: 'search-input',
-      placeholder: page.placeholder || 'Search cocktails...',
-      'aria-label': 'Search this menu',
-      oninput: update,
+      type: 'search', class: 'search-input', placeholder: 'Search', 'aria-label': 'Search this menu', oninput: update,
     });
-
-    const buttons = [['all', 'All'], ...page.filters].map(([type, label]) =>
-      el(
+    const buttons = [null, ...sections].map((section) => ({
+      section,
+      node: el(
         'button',
         {
           type: 'button',
           class: 'filter-btn',
-          'data-type': type,
           onclick: () => {
-            state.type = type;
+            current = section;
             update();
           },
         },
-        label,
+        section ? section.title : 'All',
       ),
-    );
-
+    }));
     const hideOut =
       entries.some((entry) => entry.out) &&
       el(
         'button',
         {
           type: 'button',
-          class: 'filter-btn availability-filter',
+          class: 'filter-btn',
           onclick: () => {
-            state.hideOut = !state.hideOut;
+            hidingOut = !hidingOut;
             update();
           },
         },
-        'Hide unavailable',
+        'Hide what’s out',
       );
 
     function setPressed(button, pressed) {
@@ -201,36 +153,53 @@
       let shown = 0;
       for (const entry of entries) {
         const visible =
-          (state.type === 'all' || entry.types.includes(state.type)) &&
+          (!current || entry.section === current) &&
           words.every((word) => entry.text.includes(word)) &&
-          !(state.hideOut && entry.out);
+          !(hidingOut && entry.out);
         entry.node.classList.toggle('hidden', !visible);
         if (visible) shown += 1;
       }
-      buttons.forEach((button) => setPressed(button, button.dataset.type === state.type));
-      if (hideOut) setPressed(hideOut, state.hideOut);
-      empty.textContent = shown ? '' : 'Nothing on the menu matches that. Try another search or filter.';
-      if (onChange) onChange();
+      // Hide headings that have nothing left under them, inner groups first.
+      for (const { node } of sections) {
+        for (const group of [...node.querySelectorAll('.beverage-item'), node]) {
+          group.classList.toggle('hidden', !group.querySelector('[data-entry]:not(.hidden)'));
+        }
+      }
+      for (const { section, node } of buttons) setPressed(node, section === current);
+      if (hideOut) setPressed(hideOut, hidingOut);
+      empty.textContent = shown ? '' : 'Nothing here matches that.';
     }
 
     root.append(
-      el('div', { class: 'search-bar', role: 'search' }, input),
-      el('div', { class: 'filter-controls' }, buttons, hideOut),
+      el('div', { class: 'controls' }, input, el('div', { class: 'filter-controls' }, buttons.map((b) => b.node), hideOut)),
       empty,
     );
     update();
   }
 
-  /* ---------- Details popup ---------- */
+  /* ---------- Cocktails ---------- */
 
-  // details: { id: () => [nodes] }. Links like classics.html#manhattan open directly.
-  function createPopup(details) {
-    const body = el('div', { class: 'modal-body' });
+  // Each drink links to #its-id, which opens the recipe. The links can be shared.
+  function drinkEntry(id, recipe) {
+    return el(
+      'li',
+      { class: isOut(recipe) ? 'drink unavailable' : 'drink', 'data-entry': '' },
+      el(
+        'a',
+        { href: `#${id}` },
+        el('span', { class: 'drink-name' }, recipe.name, outLabel(recipe)),
+        el('span', { class: 'drink-ingredients' }, shortIngredients(recipe.ingredients)),
+      ),
+    );
+  }
+
+  function setUpRecipes(recipes) {
+    const body = el('div', {});
     const dialog = el(
       'dialog',
-      { class: 'modal-content', 'aria-labelledby': 'modal-title' },
-      el('button', { type: 'button', class: 'modal-close', 'aria-label': 'Close', onclick: () => dialog.close() }, '×'),
+      { 'aria-labelledby': 'recipe-name' },
       body,
+      el('button', { type: 'button', class: 'close', onclick: () => dialog.close() }, 'Close'),
     );
     dialog.addEventListener('click', (event) => {
       if (event.target !== dialog) return;
@@ -245,210 +214,141 @@
     });
     document.body.append(dialog);
 
-    function open(id) {
-      body.replaceChildren(...details[id]());
+    function openFromHash() {
+      const recipe = recipes.find(([id]) => id === location.hash.slice(1))?.[1];
+      if (!recipe) return;
+      body.replaceChildren(
+        el('h2', { id: 'recipe-name' }, recipe.name, outLabel(recipe)),
+        el('p', {}, recipe.description),
+        el('ul', { class: 'recipe-ingredients' }, listItems(recipe.ingredients)),
+        el('ol', {}, listItems(recipe.instructions)),
+      );
       if (!dialog.open) dialog.showModal();
       dialog.scrollTop = 0;
-      history.replaceState(null, '', `#${id}`);
-    }
-
-    function openFromHash() {
-      const id = location.hash.slice(1);
-      if (Object.hasOwn(details, id)) open(id);
     }
     window.addEventListener('hashchange', openFromHash);
-    return { open, openFromHash };
+    openFromHash();
   }
 
-  /* ---------- Pages ---------- */
+  const loadCocktails = async (menu) =>
+    Object.entries(await load('recipes')).filter(([, recipe]) => recipe.menu === menu);
 
-  async function renderCocktails(root, page, menu) {
-    const all = await load('recipes');
-    const recipes = Object.entries(all).filter(([, recipe]) => recipe.menu === menu);
-    if (page.groupByType) {
-      const order = page.filters.map(([type]) => type);
-      recipes.sort(([, a], [, b]) => order.indexOf(a.type) - order.indexOf(b.type));
-    }
-
-    const popup = createPopup(
-      Object.fromEntries(
-        recipes.map(([id, recipe]) => [
-          id,
-          () => [
-            el('h2', { id: 'modal-title' }, recipe.name, outBadge(recipe)),
-            el('p', { class: 'recipe-description' }, recipe.description),
-            el('h3', {}, 'Ingredients:'),
-            bullets(recipe.ingredients),
-            el('h3', {}, 'Instructions:'),
-            steps(recipe.instructions),
-          ],
-        ]),
-      ),
-    );
-
-    const entries = recipes.map(([id, recipe]) => ({
-      types: recipe.type.split(' '),
-      text: normalize([recipe.name, ...recipe.ingredients].join(' ')),
-      out: isOut(recipe),
-      node: el(
-        'article',
-        { class: `cocktail${outClass(recipe)}` },
-        el('span', { class: 'icon', 'aria-hidden': 'true' }, recipe.icon),
-        el('h2', {}, recipe.name, outBadge(recipe)),
-        el('h3', {}, 'Ingredients:'),
-        bullets(recipe.ingredients),
-        el('p', {}, recipe.description),
-        el(
-          'button',
-          {
-            type: 'button', class: 'btn btn-small',
-            'aria-label': `Full recipe: ${recipe.name}`, onclick: () => popup.open(id),
-          },
-          'Full Recipe',
-        ),
-      ),
-    }));
-
-    renderControls(root, page, entries);
-    root.append(el('section', { class: 'cocktail-list' }, entries.map((entry) => entry.node)));
-    popup.openFromHash();
-  }
-
-  async function renderList(root, page) {
-    const data = await load(page.data);
+  async function renderClassics(root) {
+    const recipes = await loadCocktails('classics');
     const entries = [];
-    const groups = [];
-
-    const sections = Object.values(data).map((section) => {
-      const categories = section.categories.map((category) => {
-        const types = category.type.split(' ');
-        const add = (node, item, words) => {
-          entries.push({
-            node, types, out: isOut(item),
-            text: normalize([section.title, category.name, ...words].join(' ')),
-          });
-          return node;
-        };
-        const items = (category.items || []).map((item) =>
-          add(
-            el(
-              'li',
-              { class: outClass(item).trim() || null },
-              item.name, ' ',
-              el('span', { class: 'beverage-notes' }, item.notes),
-              outBadge(item),
-            ),
-            item,
-            [item.name, item.notes],
-          ),
-        );
-        const note =
-          category.note &&
-          add(
-            el('p', {}, el('a', { href: category.note.href }, category.note.text)),
-            {},
-            [category.note.text],
-          );
-        const node = el(
-          'div', { class: 'beverage-item' },
-          el('h3', {}, category.name),
-          items.length > 0 && el('ul', {}, items),
-          note,
-        );
-        groups.push(node);
-        return node;
-      });
-      const node = el('section', { class: 'spirits-category' }, el('h2', {}, section.title), categories);
-      groups.push(node);
-      return node;
-    });
-
-    // Hide headings that have nothing left under them.
-    renderControls(root, page, entries, () => {
-      for (const group of groups) {
-        group.classList.toggle('hidden', !group.querySelector('li:not(.hidden), p:not(.hidden)'));
+    const sections = COCKTAIL_TYPES.map(([type, title]) => {
+      const list = el('ul', { class: 'drinks' });
+      const section = { title, node: el('section', {}, el('h2', {}, title), list) };
+      for (const [id, recipe] of recipes.filter(([, r]) => r.type === type)) {
+        const node = drinkEntry(id, recipe);
+        list.append(node);
+        entries.push({
+          node, section, out: isOut(recipe), text: normalize([recipe.name, ...recipe.ingredients].join(' ')),
+        });
       }
+      return section;
     });
-    root.append(...sections);
+    renderControls(root, sections, entries);
+    root.append(...sections.map((section) => section.node));
+    setUpRecipes(recipes);
   }
 
-  function brewStats(stats) {
-    return el(
-      'div', { class: 'brew-stats' },
-      stats.map(([label, value]) =>
-        el(
-          'div', { class: 'brew-stat' },
-          el('div', { class: 'value' }, value),
-          el('div', { class: 'label' }, label),
-        ),
-      ),
-    );
+  async function renderSeasonal(root) {
+    const recipes = await loadCocktails('seasonal');
+    root.append(el('ul', { class: 'drinks' }, recipes.map(([id, recipe]) => drinkEntry(id, recipe))));
+    setUpRecipes(recipes);
   }
+
+  /* ---------- Spirits, beer and wine ---------- */
+
+  async function renderList(root, file, searchable) {
+    const entries = [];
+    const sections = Object.values(await load(file)).map(({ title, categories }) => {
+      const section = { title };
+      section.node = el(
+        'section',
+        { class: 'spirits-category' },
+        el('h2', {}, title),
+        categories.map((category) =>
+          el(
+            'div',
+            { class: 'beverage-item' },
+            el('h3', {}, category.name),
+            el(
+              'ul',
+              {},
+              (category.items || []).map((item) => {
+                const node = el(
+                  'li',
+                  { class: isOut(item) && 'unavailable', 'data-entry': '' },
+                  item.name, outLabel(item), ' ',
+                  el('span', { class: 'beverage-notes' }, item.notes),
+                );
+                entries.push({
+                  node, section, out: isOut(item),
+                  text: normalize([title, category.name, item.name, item.notes].join(' ')),
+                });
+                return node;
+              }),
+              category.note && el('li', {}, el('a', { href: category.note.href }, category.note.text)),
+            ),
+          ),
+        ),
+      );
+      return section;
+    });
+    if (searchable) renderControls(root, sections, entries);
+    root.append(...sections.map((section) => section.node));
+  }
+
+  /* ---------- Homebrew ---------- */
 
   async function renderBrews(root) {
-    const brews = Object.entries(await load('brews'));
-    const popup = createPopup(
-      Object.fromEntries(
-        brews.map(([id, brew]) => [
-          id,
-          () => [
-            el('h2', { id: 'modal-title' }, brew.name, outBadge(brew)),
-            el('p', {}, brew.batch),
-            brewStats([
-              ['ABV', brew.stats.abv], ['IBU', brew.stats.ibu], ['OG', brew.stats.og], ['FG', brew.stats.fg],
-            ]),
-            el('p', { class: 'recipe-description' }, brew.description),
-            el('h3', {}, 'Ingredients:'),
-            bullets(brew.ingredients),
-            el('h3', {}, 'Process:'),
-            steps(brew.process),
-          ],
-        ]),
-      ),
-    );
-
     root.append(
-      el(
-        'div', { class: 'cocktail-list' },
-        brews.map(([id, brew]) =>
+      ...Object.entries(await load('brews')).map(([id, brew]) =>
+        el(
+          'article',
+          { id },
+          el('h2', {}, brew.name, outLabel(brew)),
           el(
-            'article', { class: `cocktail${outClass(brew)}` },
-            el('span', { class: 'icon', 'aria-hidden': 'true' }, '🍺'),
-            el('h2', {}, `${brew.batch}: ${brew.name}`, outBadge(brew)),
-            brewStats([
-              ['ABV', brew.stats.abv],
-              ['IBU', brew.stats.ibu],
-              brew.main_hop ? ['Main Hop', brew.main_hop] : ['Main Grain', brew.main_grain],
-              ['Style', brew.style],
-            ]),
-            el('p', {}, brew.description),
-            el('div', { class: 'flavor-profile' }, brew.flavor_tags.map((tag) => el('span', { class: 'flavor-tag' }, tag))),
-            el(
-              'button',
-              {
-                type: 'button', class: 'btn btn-small',
-                'aria-label': `View details: ${brew.name}`, onclick: () => popup.open(id),
-              },
-              'View Details',
-            ),
+            'p',
+            { class: 'brew-facts' },
+            [brew.batch, brew.style, `${brew.stats.abv} ABV`, `${brew.stats.ibu} IBU`].join(', '),
+          ),
+          el('p', {}, brew.description),
+          el(
+            'details',
+            {},
+            el('summary', {}, 'How it was made'),
+            el('p', {}, `Original gravity ${brew.stats.og}, final gravity ${brew.stats.fg}.`),
+            el('ul', { class: 'recipe-ingredients' }, listItems(brew.ingredients)),
+            el('ol', {}, listItems(brew.process)),
           ),
         ),
       ),
     );
-    popup.openFromHash();
   }
 
+  /* ---------- Home ---------- */
+
   async function renderHome() {
-    const [recipes, spirits, brews] = await Promise.all([load('recipes'), load('spirits'), load('brews')]);
-    // Bitters and syrups are on the spirits page but are not spirits.
-    const bottles = Object.values(spirits)
-      .flatMap((section) => section.categories)
-      .filter((category) => !/\b(bitters|syrups)\b/.test(category.type))
-      .flatMap((category) => category.items);
+    const [recipes, spirits, beverages, brews] = await Promise.all(
+      ['recipes', 'spirits', 'beverages', 'brews'].map(load),
+    );
+    const inStock = (items) => items.filter((item) => !isOut(item)).length;
+    const bottles = (data, skip) =>
+      Object.values(data)
+        .flatMap((section) => section.categories)
+        .filter((category) => !skip || !skip.test(category.type))
+        .flatMap((category) => category.items || []);
+    const onMenu = (menu) => Object.values(recipes).filter((recipe) => recipe.menu === menu);
     const counts = {
-      spirits: bottles.filter((item) => !isOut(item)).length,
-      cocktails: Object.values(recipes).filter((item) => !isOut(item)).length,
-      brews: Object.keys(brews).length,
+      classics: inStock(onMenu('classics')),
+      seasonal: inStock(onMenu('seasonal')),
+      // Bitters and syrups are on the spirits page but are not spirits.
+      spirits: inStock(bottles(spirits, /\b(bitters|syrups)\b/)),
+      beer: inStock(bottles(beverages)),
+      homebrew: inStock(Object.values(brews)),
     };
     for (const [name, count] of Object.entries(counts)) {
       document.querySelector(`[data-count="${name}"]`).textContent = count;
@@ -457,15 +357,14 @@
 
   /* ---------- Start ---------- */
 
-  const name = document.body.dataset.page;
-  const page = PAGES[name];
+  const page = PAGES[document.body.dataset.page];
   const root = document.getElementById('menu');
   renderChrome(page.file);
-  page.render(root, page, name).catch((error) => {
+  page.render(root).catch((error) => {
     console.error('Could not load the menu:', error);
     if (root) {
       root.replaceChildren(
-        el('p', { class: 'empty-message', role: 'alert' }, 'The menu could not be loaded. Please refresh the page, or ask the bartender.'),
+        el('p', { class: 'message', role: 'alert' }, 'The menu didn’t load. Refresh the page, or just ask me.'),
       );
     }
   });

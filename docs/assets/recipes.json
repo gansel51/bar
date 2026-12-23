@@ -3,7 +3,6 @@
     "name": "Manhattan",
     "menu": "classics",
     "type": "whiskey",
-    "icon": "🥃",
     "ingredients": [
       "2 oz Bourbon or Rye",
       "3/4 oz Sweet Vermouth",
@@ -16,13 +15,12 @@
       "Strain into a chilled coupe glass.",
       "Garnish with a maraschino cherry."
     ],
-    "description": "A bold, boozy mix of whiskey, sweet vermouth, and bitters. The Manhattan is a classic cocktail dating back to the late 1800s."
+    "description": "Whiskey, sweet vermouth and bitters, stirred. Around since the late 1800s."
   },
   "whiskey-sour": {
     "name": "Whiskey Sour",
     "menu": "classics",
     "type": "whiskey",
-    "icon": "🥃",
     "ingredients": [
       "2 oz Bourbon",
       "3/4 oz Lemon juice",
@@ -38,13 +36,12 @@
       "Add a few dashes of Angostura bitters on the foam.",
       "Garnish with a maraschino cherry."
     ],
-    "description": "A refreshing blend of whiskey, lemon juice, and simple syrup. The egg white creates a silky texture and frothy top."
+    "description": "Bourbon, lemon and sugar, with egg white for the foam."
   },
   "old-fashioned": {
     "name": "Old Fashioned",
     "menu": "classics",
     "type": "whiskey",
-    "icon": "🥃",
     "ingredients": [
       "2 oz Bourbon or Rye",
       "1/4 oz demerara syrup",
@@ -58,13 +55,12 @@
       "Add a large ice cube and stir until well-chilled.",
       "Express the orange and lemon peels over the drink and use as garnish."
     ],
-    "description": "A classic combination of whiskey, sugar, bitters, and an orange twist. One of the oldest known cocktails, dating back to the early 1800s."
+    "description": "Whiskey, sugar, bitters. One of the oldest cocktails there is."
   },
   "gin-tonic": {
     "name": "Gin and Tonic",
     "menu": "classics",
     "type": "gin",
-    "icon": "🍸",
     "ingredients": [
       "2 oz Gin",
       "4 oz Tonic water",
@@ -76,13 +72,12 @@
       "Top with tonic water and gently stir.",
       "Squeeze lime wedge over drink and drop it in as garnish."
     ],
-    "description": "A crisp and bubbly mix of gin and tonic water with lime. Originally created by British officers in India who mixed quinine tonic with gin to make it more palatable."
+    "description": "British officers in India started adding gin to their quinine tonic to get it down."
   },
   "tom-collins": {
     "name": "Tom Collins",
     "menu": "classics",
     "type": "gin",
-    "icon": "🍸",
     "ingredients": [
       "2 oz Gin",
       "1 oz Lemon juice",
@@ -97,13 +92,12 @@
       "Top with club soda and gently stir.",
       "Garnish with orange wedge and cherry."
     ],
-    "description": "A refreshing mix of gin, lemon juice, and club soda. Named after a widespread practical joke that swept across New York in 1874."
+    "description": "Tall gin and lemon. Named after a practical joke that went around New York in 1874."
   },
   "gin-fizz": {
     "name": "Gin Fizz",
     "menu": "classics",
     "type": "gin",
-    "icon": "🍸",
     "ingredients": [
       "2 oz Gin",
       "1 oz Lemon juice",
@@ -118,13 +112,12 @@
       "Top with a splash of club soda (about 1 oz).",
       "Wait for the foam to settle and rise before serving."
     ],
-    "description": "A frothy, refreshing classic featuring gin, citrus, and the silky texture of egg white. The Ramos Gin Fizz variation adds cream and orange flower water for extra decadence."
+    "description": "A Tom Collins with egg white."
   },
   "negroni": {
     "name": "Negroni",
     "menu": "classics",
     "type": "gin",
-    "icon": "🍸",
     "ingredients": [
       "1 oz Gin",
       "1 oz Campari",
@@ -137,13 +130,12 @@
       "Strain into a rocks glass with a large ice cube.",
       "Garnish with an orange twist."
     ],
-    "description": "A bitter, complex mix of gin, Campari, and sweet vermouth. Legend has it that Count Camillo Negroni created it in Florence in 1919 when he asked for gin instead of soda in his Americano."
+    "description": "Equal parts. The story goes that Count Camillo Negroni asked for gin instead of soda in his Americano, in Florence in 1919."
   },
   "gin-rickey": {
     "name": "Gin Rickey",
     "menu": "classics",
     "type": "gin",
-    "icon": "🍸",
     "ingredients": [
       "2 oz Gin",
       "1 oz Lime juice",
@@ -156,13 +148,12 @@
       "Top with club soda and stir gently.",
       "Garnish with a lime wedge."
     ],
-    "description": "A refreshing mix of gin, lime juice, and club soda. Named after lobbyist Colonel Joe Rickey, who created the original version with bourbon in the 1880s."
+    "description": "Gin, lime, soda, no sugar. Colonel Joe Rickey, a lobbyist, drank his with bourbon in the 1880s."
   },
   "dark-stormy": {
     "name": "Dark and Stormy",
     "menu": "classics",
     "type": "rum",
-    "icon": "🍹",
     "ingredients": [
       "2 oz Dark rum (preferably Gosling's Black Seal)",
       "4 oz Ginger beer",
@@ -175,13 +166,12 @@
       "Float the dark rum on top by pouring it slowly over the back of a spoon.",
       "Garnish with a lime wedge."
     ],
-    "description": "A spicy-sweet mix of dark rum and ginger beer with a splash of lime. The official drink of Bermuda, where Gosling's Black Seal rum originates."
+    "description": "Dark rum and ginger beer. Bermuda's drink."
   },
   "mojito": {
     "name": "Mojito",
     "menu": "classics",
     "type": "rum",
-    "icon": "🍹",
     "ingredients": [
       "2 oz Light rum",
       "3/4 oz Fresh lime juice",
@@ -197,13 +187,12 @@
       "Top with soda water and stir gently.",
       "Garnish with a mint sprig."
     ],
-    "description": "A refreshing mix of light rum, mint, and lime juice. This classic Cuban cocktail has been popular since the early 1900s."
+    "description": "Rum, lime and mint, topped with soda. From Cuba."
   },
   "daiquiri": {
     "name": "Daiquiri",
     "menu": "classics",
     "type": "rum",
-    "icon": "🍹",
     "ingredients": [
       "2 oz Light rum",
       "3/4 oz Fresh lime juice",
@@ -216,13 +205,12 @@
       "Double strain into a chilled coupe glass.",
       "Garnish with a lime wheel."
     ],
-    "description": "A classic mix of light rum, lime juice, and simple syrup. Named after a beach near Santiago, Cuba, where the drink was supposedly invented in the early 1900s."
+    "description": "Rum, lime, sugar. Named after a beach near Santiago, Cuba."
   },
   "margarita": {
     "name": "Margarita",
     "menu": "classics",
     "type": "tequila-mezcal",
-    "icon": "🍸",
     "ingredients": [
       "2 oz Tequila",
       "1 oz Fresh lime juice",
@@ -237,13 +225,12 @@
       "Strain into the prepared glass over fresh ice.",
       "Garnish with a lime wheel."
     ],
-    "description": "A tart, salty-sweet classic with tequila, lime juice, and orange liqueur. One of the most popular cocktails in the world, with dozens of origin stories dating to the 1930s and 40s."
+    "description": "Tequila, lime, Cointreau, salt. Plenty of people claim to have invented it."
   },
   "oaxacan-old-fashioned": {
     "name": "Oaxacan Old Fashioned",
     "menu": "classics",
     "type": "tequila-mezcal",
-    "icon": "🍸",
     "ingredients": [
       "1.5 oz Tequila Reposado",
       "1/2 oz Mezcal",
@@ -257,17 +244,16 @@
       "Strain into a rocks glass with a large ice cube.",
       "Flame an orange peel over the drink, then rub around the rim of the glass and drop in as garnish."
     ],
-    "description": "Death & Co's famous twist on the classic, combining mezcal and tequila with agave syrup and bitters. Created by Phil Ward, it showcases the complementary flavors of tequila and mezcal."
+    "description": "An Old Fashioned with tequila and mezcal. Phil Ward's, from Death & Co."
   },
   "under-volcano": {
     "name": "Under the Volcano",
     "menu": "classics",
     "type": "tequila-mezcal",
-    "icon": "🍸",
     "ingredients": [
       "1 oz Mezcal",
       "1 oz Amaro Nonnino",
-      "1 oz Lusteau East India Sherry"
+      "1 oz Lustau East India Sherry"
     ],
     "instructions": [
       "Add all ingredients to a mixing glass with ice.",
@@ -275,13 +261,12 @@
       "Strain into a chilled coupe or cocktail glass.",
       "No garnish required."
     ],
-    "description": "A smoky, herbal cocktail from the legendary Hawthorne in Boston, MA. Named after Malcolm Lowry's novel, it balances the smoke of mezcal with amaro's herbal complexity and sherry's nutty richness."
+    "description": "Equal parts mezcal, amaro and sherry. From The Hawthorne in Boston, named after the Malcolm Lowry novel."
   },
   "moscow-mule": {
     "name": "Moscow Mule",
     "menu": "classics",
     "type": "vodka",
-    "icon": "🍸",
     "ingredients": [
       "2 oz Vodka",
       "4 oz Ginger beer",
@@ -294,13 +279,12 @@
       "Top with ginger beer and stir gently.",
       "Garnish with a lime wedge."
     ],
-    "description": "A zingy combo of vodka, ginger beer, and lime, typically served in a copper mug. Created in 1941 as a marketing collaboration to sell vodka and ginger beer in America."
+    "description": "Invented in 1941 to sell vodka and ginger beer."
   },
   "vodka-martini": {
     "name": "Vodka Martini",
     "menu": "classics",
     "type": "vodka",
-    "icon": "🍸",
     "ingredients": [
       "2.5 oz Vodka",
       "1/2 oz Dry vermouth",
@@ -312,13 +296,12 @@
       "Strain into a chilled martini glass.",
       "Garnish with a lemon twist or olive."
     ],
-    "description": "A sophisticated mix of vodka and dry vermouth. While the gin martini is the original, the vodka version gained immense popularity in the mid-20th century."
+    "description": "Same idea as the gin one, with vodka."
   },
   "aperol-spritz": {
     "name": "Aperol Spritz",
     "menu": "classics",
     "type": "other",
-    "icon": "🍸",
     "ingredients": [
       "3 oz Prosecco",
       "2 oz Aperol",
@@ -331,13 +314,12 @@
       "Stir gently to combine.",
       "Garnish with an orange slice."
     ],
-    "description": "A light and bubbly Italian aperitif made with Aperol, Prosecco, and soda water. The iconic orange aperitivo of Northern Italy, perfect for pre-dinner drinks."
+    "description": "Have it before dinner."
   },
   "grasshopper": {
     "name": "Grasshopper",
     "menu": "classics",
     "type": "other",
-    "icon": "🍸",
     "ingredients": [
       "1.5 oz Heavy cream",
       "1 oz Crème de menthe",
@@ -351,13 +333,12 @@
       "Strain into a chilled coupe glass.",
       "Garnish with chocolate shavings."
     ],
-    "description": "A creamy, minty dessert cocktail that's heavy and indulgent. Created at Tujague's in New Orleans in the early 20th century, it's a perfect after-dinner drink."
+    "description": "Mint and chocolate, heavy on the cream. Have it after dinner. From Tujague's in New Orleans."
   },
   "martini": {
     "name": "Martini",
     "menu": "classics",
     "type": "gin",
-    "icon": "🍸",
     "ingredients": [
       "3 oz Gin",
       "1/2 oz Dry vermouth",
@@ -369,13 +350,12 @@
       "Strain into a chilled martini glass.",
       "Garnish with a lemon twist or olive."
     ],
-    "description": "A sophisticated mix of gin and dry vermouth."
+    "description": "Six to one, gin to vermouth."
   },
   "mezcal-sour": {
     "name": "Smoked Mezcal Sour",
     "menu": "seasonal",
     "type": "tequila-mezcal",
-    "icon": "🍸",
     "ingredients": [
       "1 oz Tequila Reposado",
       "1/2 oz Mezcal",
@@ -393,13 +373,12 @@
       "Add a few dashes of orange bitters on top of the foam.",
       "Garnish with a dehydrated orange wheel and a sprinkle of chili powder."
     ],
-    "description": "This smoky cocktail is a twist on the classic whiskey sour, combining the flavors of mezcal and tequila with a hint of spice from habanero shrub and froth from the egg to refresh in the spring heat."
+    "description": "Tequila and mezcal with lemon, pineapple and honey. Some heat from the habanero shrub."
   },
   "orange-margarita": {
     "name": "Orange Margarita",
     "menu": "seasonal",
     "type": "tequila-mezcal",
-    "icon": "🍸",
     "ingredients": [
       "1.5 oz Tequila",
       "3/4 oz Cointreau",
@@ -418,13 +397,12 @@
       "Strain into the prepared glass over fresh ice.",
       "Garnish with an orange wheel and lime wedge."
     ],
-    "description": "This refreshing margarita is a perfect summer drink, combining the flavors of tequila and orange with a hint of spice from Tajín and habanero shrub."
+    "description": "A margarita with orange juice, habanero shrub and a Tajín rim."
   },
   "blackberry-bramble": {
     "name": "Blackberry Bramble",
     "menu": "seasonal",
     "type": "gin",
-    "icon": "🍸",
     "ingredients": [
       "2 oz Gin",
       "3/4 oz Lemon juice",
@@ -441,13 +419,12 @@
       "Add a few dashes of golden bitters.",
       "Garnish with fresh blackberries and a lemon wheel."
     ],
-    "description": "This herbal cocktail combines the flavors of gin and blackberries with a hint of sweetness from honey syrup and Chambord."
+    "description": "Gin, lemon and honey, with blackberry shrub and Chambord."
   },
   "ginger-gin-fizz": {
     "name": "Ginger Gin Fizz",
     "menu": "seasonal",
     "type": "gin",
-    "icon": "🍸",
     "ingredients": [
       "2 oz Gin",
       "1/2 oz Lime juice",
@@ -461,13 +438,12 @@
       "Gently stir to combine.",
       "Garnish with a lime wheel and candied ginger."
     ],
-    "description": "This fizzy refresher mixes gin and ginger for a light, sweet, bubbly drink."
+    "description": "Gin, lime and ginger soda. Light and a little sweet."
   },
   "blackberry-whiskey-sour": {
     "name": "Blackberry Sour",
     "menu": "seasonal",
     "type": "whiskey",
-    "icon": "🥃",
     "ingredients": [
       "1.5 oz Bourbon",
       "3/4 oz Honey syrup",
@@ -485,13 +461,12 @@
       "Add a few dashes of Angostura bitters on the foam.",
       "Garnish with fresh blackberries and a lemon twist."
     ],
-    "description": "This blackberry whiskey sour takes the classic cocktail to the next level with the addition of muddled blackberries and a float of Chambord."
+    "description": "A whiskey sour with honey and blackberry shrub. Chambord floated on top."
   },
   "honeysuckle": {
     "name": "Honeysuckle",
     "menu": "seasonal",
     "type": "rum",
-    "icon": "🍹",
     "ingredients": [
       "2 oz White rum",
       "3/4 oz Honey syrup",
@@ -504,13 +479,12 @@
       "Strain into a chilled coupe glass.",
       "Garnish with a lime wheel."
     ],
-    "description": "This summer cocktail combines the flavors of white rum and honey syrup with a hint of lime for a light, sweet drink."
+    "description": "A daiquiri made with honey."
   },
   "paper-plane": {
     "name": "Paper Plane",
     "menu": "classics",
     "type": "whiskey",
-    "icon": "🥃",
     "ingredients": [
       "3/4 oz Bourbon",
       "3/4 oz Aperol",
@@ -523,13 +497,12 @@
       "Double strain into a chilled coupe glass.",
       "No garnish needed."
     ],
-    "description": "A modern classic created by Sam Ross at Milk & Honey in 2008. The equal-parts formula balances bourbon's warmth with Aperol's bitterness, Amaro Nonnino's herbal complexity, and bright citrus."
+    "description": "Equal parts. Sam Ross came up with it in 2008."
   },
   "paloma": {
     "name": "Paloma",
     "menu": "classics",
     "type": "tequila-mezcal",
-    "icon": "🍸",
     "ingredients": [
       "2 oz Tequila",
       "1/2 oz Fresh lime juice",
@@ -542,13 +515,12 @@
       "Top with grapefruit soda and stir gently.",
       "Garnish with a lime wheel."
     ],
-    "description": "Mexico's most popular tequila cocktail, even more so than the Margarita. The Paloma is refreshing, effervescent, and perfectly balanced between sweet, tart, and bitter grapefruit notes."
+    "description": "Tequila and grapefruit soda with lime and a pinch of salt."
   },
   "penicillin": {
     "name": "Penicillin",
     "menu": "classics",
     "type": "whiskey",
-    "icon": "🥃",
     "ingredients": [
       "2 oz Blended Scotch",
       "3/4 oz Fresh lemon juice",
@@ -563,13 +535,12 @@
       "Float the Islay Scotch on top by pouring over the back of a spoon.",
       "Garnish with candied ginger."
     ],
-    "description": "Created by Sam Ross at Milk & Honey in 2005, this modern classic combines the soothing elements of a hot toddy with a smoky Scotch float. The honey-ginger syrup is made by simmering equal parts honey and water with fresh ginger."
+    "description": "Scotch, lemon, honey and ginger, with smoky Scotch on top. Sam Ross, Milk & Honey, 2005. For the syrup, simmer equal parts honey and water with fresh ginger."
   },
   "sidecar": {
     "name": "Sidecar",
     "menu": "classics",
     "type": "brandy",
-    "icon": "🥃",
     "ingredients": [
       "2 oz Cognac",
       "3/4 oz Cointreau",
@@ -584,13 +555,12 @@
       "Strain into the prepared glass.",
       "Garnish with an orange twist."
     ],
-    "description": "A Prohibition-era classic that likely originated in Paris. The Sidecar showcases cognac's warmth balanced by orange liqueur and bright citrus, creating an elegant and timeless cocktail."
+    "description": "Cognac, Cointreau, lemon. Probably from Paris."
   },
   "white-russian": {
     "name": "White Russian",
     "menu": "classics",
     "type": "vodka",
-    "icon": "🍸",
     "ingredients": [
       "2 oz Vodka",
       "1 oz Kahlua",
@@ -603,13 +573,12 @@
       "Float the heavy cream on top by pouring over the back of a spoon.",
       "Optionally garnish with a few coffee beans."
     ],
-    "description": "A decadent, dessert-like cocktail that gained cult status after The Big Lebowski. The Dude's drink of choice combines vodka and coffee liqueur with a creamy float."
+    "description": "The Dude's drink."
   },
   "cosmopolitan": {
     "name": "Cosmopolitan",
     "menu": "classics",
     "type": "vodka",
-    "icon": "🍸",
     "ingredients": [
       "1.5 oz Vodka",
       "1 oz Cointreau",
@@ -623,13 +592,12 @@
       "Strain into a chilled martini glass.",
       "Garnish with an orange twist, flamed if desired."
     ],
-    "description": "The iconic 1990s cocktail popularized by Sex and the City. Toby Cecchini's version from The Odeon balances citrus vodka with Cointreau, lime, and just enough cranberry for color and tartness."
+    "description": "Vodka, Cointreau, lime, and only enough cranberry to turn it pink. Yes, the Sex and the City one."
   },
   "lemon-drop": {
     "name": "Lemon Drop",
     "menu": "classics",
     "type": "vodka",
-    "icon": "🍸",
     "ingredients": [
       "2 oz Vodka",
       "3/4 oz Cointreau",
@@ -645,13 +613,12 @@
       "Strain into the prepared glass.",
       "Garnish with a lemon twist."
     ],
-    "description": "A sweet-tart vodka cocktail that tastes like grown-up lemonade. Created in the 1970s in San Francisco, it's refreshing, citrus-forward, and dangerously easy to drink."
+    "description": "Vodka and lemon with a sugar rim. San Francisco, 1970s."
   },
   "amaro-sour": {
     "name": "Amaro Sour",
     "menu": "classics",
     "type": "other",
-    "icon": "🍸",
     "ingredients": [
       "2 oz Amaro (Nonnino, Meletti, or Sfumato)",
       "1 oz Fresh lemon juice",
@@ -668,13 +635,12 @@
       "Add a few dashes of Angostura bitters on the foam.",
       "Garnish with a lemon wheel."
     ],
-    "description": "A versatile sour template that works with any amaro. The herbal bitterness of the amaro shines through the citrus and egg white foam, creating a complex yet approachable cocktail."
+    "description": "A sour with amaro as the base. Pick whichever amaro you like."
   },
   "last-word": {
     "name": "Last Word",
     "menu": "classics",
     "type": "gin",
-    "icon": "🍸",
     "ingredients": [
       "3/4 oz Gin",
       "3/4 oz Green Chartreuse",
@@ -687,13 +653,12 @@
       "Double strain into a chilled coupe glass.",
       "No garnish needed."
     ],
-    "description": "A Prohibition-era classic from the Detroit Athletic Club, rediscovered by Murray Stenson at Zig Zag Cafe in Seattle. The equal-parts formula creates a perfectly balanced herbal, sweet, and citrus-forward cocktail."
+    "description": "Equal parts. Started at the Detroit Athletic Club, then forgotten until Murray Stenson put it on at Zig Zag Cafe in Seattle."
   },
   "sfumato-last-word": {
     "name": "Sfumato Last Word",
     "menu": "classics",
     "type": "gin",
-    "icon": "🍸",
     "ingredients": [
       "3/4 oz Gin",
       "3/4 oz Amaro Sfumato",
@@ -706,13 +671,12 @@
       "Double strain into a chilled coupe glass.",
       "No garnish needed."
     ],
-    "description": "A smoky riff on the Last Word that swaps Green Chartreuse for Amaro Sfumato's rabarbaro (rhubarb) and smoke character, and uses Cointreau in place of maraschino. Bitter, citrusy, and complex."
+    "description": "A Last Word with smoky rhubarb amaro in place of the Chartreuse and Cointreau in place of the maraschino."
   },
   "mezcal-mule": {
     "name": "Mezcal Mule",
     "menu": "classics",
     "type": "tequila-mezcal",
-    "icon": "🍸",
     "ingredients": [
       "2 oz Mezcal",
       "1/2 oz Fresh lime juice",
@@ -725,13 +689,12 @@
       "Top with ginger beer and stir gently.",
       "Garnish with a lime wheel."
     ],
-    "description": "A smoky twist on the Moscow Mule that swaps vodka for mezcal. The ginger beer's spice complements mezcal's earthy smoke, creating a refreshing and complex highball."
+    "description": "A Moscow Mule with mezcal."
   },
   "el-presidente": {
     "name": "El Presidente",
     "menu": "classics",
     "type": "rum",
-    "icon": "🍹",
     "ingredients": [
       "1.5 oz White rum",
       "3/4 oz Dry vermouth",
@@ -745,13 +708,12 @@
       "Strain into a chilled coupe glass.",
       "Garnish with an orange twist."
     ],
-    "description": "A Cuban classic from the 1920s, named after President Gerardo Machado. This elegant stirred cocktail showcases rum's versatility with vermouth, orange liqueur, and a touch of grenadine for color and sweetness."
+    "description": "Rum and dry vermouth, stirred, with a little grenadine. Cuban, from the 1920s."
   },
   "gimlet": {
     "name": "Gimlet",
     "menu": "classics",
     "type": "gin",
-    "icon": "🍸",
     "ingredients": [
       "2.5 oz Gin",
       "3/4 oz Fresh lime juice",
@@ -764,13 +726,12 @@
       "Strain into a chilled coupe glass.",
       "Garnish with a lime wheel."
     ],
-    "description": "A tart, refreshing classic that dates back to British naval officers mixing gin with lime cordial to prevent scurvy. The modern version uses fresh lime and simple syrup for a cleaner, brighter flavor."
+    "description": "Gin and lime. The navy version used lime cordial; this one uses fresh juice."
   },
   "black-manhattan": {
     "name": "Black Manhattan",
     "menu": "classics",
     "type": "whiskey",
-    "icon": "🥃",
     "ingredients": [
       "2 oz Rye or Bourbon",
       "1 oz Amaro (Averna traditional, or Nonnino/Meletti)",
@@ -784,13 +745,12 @@
       "Strain into a chilled coupe or rocks glass.",
       "Garnish with a brandied cherry."
     ],
-    "description": "A modern classic created by Todd Smith in San Francisco, swapping sweet vermouth for amaro. The result is darker, more bitter, and herbally complex than a traditional Manhattan."
+    "description": "A Manhattan with amaro instead of vermouth. Todd Smith's, from San Francisco."
   },
   "rob-roy": {
     "name": "Rob Roy",
     "menu": "classics",
     "type": "whiskey",
-    "icon": "🥃",
     "ingredients": [
       "2 oz Scotch whisky",
       "1 oz Sweet vermouth",
@@ -803,13 +763,12 @@
       "Strain into a chilled coupe glass.",
       "Garnish with a brandied cherry."
     ],
-    "description": "Essentially a Manhattan made with Scotch, the Rob Roy was created in 1894 at the Waldorf Astoria to honor the premiere of an operetta about Scottish folk hero Rob Roy MacGregor. Use a quality blended Scotch for best results."
+    "description": "A Manhattan with Scotch. Made at the Waldorf Astoria in 1894 for the opening of an operetta."
   },
   "white-lady": {
     "name": "White Lady",
     "menu": "classics",
     "type": "gin",
-    "icon": "🍸",
     "ingredients": [
       "2 oz Gin",
       "3/4 oz Cointreau",
@@ -823,13 +782,12 @@
       "Strain into a chilled coupe glass.",
       "Garnish with a lemon twist."
     ],
-    "description": "A Prohibition-era classic refined by Harry MacElhone at Harry's New York Bar in Paris. The White Lady is essentially a gin sour elevated by Cointreau, with optional egg white for a silky texture."
+    "description": "A gin sour with Cointreau. Egg white if you want it."
   },
   "bijou": {
     "name": "Bijou",
     "menu": "classics",
     "type": "gin",
-    "icon": "🍸",
     "ingredients": [
       "1 oz Gin",
       "1 oz Sweet vermouth",
@@ -843,13 +801,12 @@
       "Strain into a chilled coupe glass.",
       "Garnish with a lemon twist."
     ],
-    "description": "A 19th-century classic meaning 'jewel' in French - the ingredients represent a diamond (gin), ruby (vermouth), and emerald (Chartreuse). Rich, herbal, and complex, it's a showcase for Green Chartreuse's botanical intensity."
+    "description": "French for jewel: gin for diamond, vermouth for ruby, Chartreuse for emerald."
   },
   "tipperary": {
     "name": "Tipperary",
     "menu": "classics",
     "type": "whiskey",
-    "icon": "🥃",
     "ingredients": [
       "1.5 oz Irish whiskey",
       "1 oz Sweet vermouth",
@@ -863,13 +820,12 @@
       "Strain into a chilled coupe glass.",
       "Garnish with an orange twist."
     ],
-    "description": "Named after the Irish county and the WWI marching song, this pre-Prohibition classic pairs Irish whiskey's smooth maltiness with sweet vermouth and a herbal Chartreuse accent. A sophisticated sipper."
+    "description": "Irish whiskey, sweet vermouth and Chartreuse. Named after the county and the marching song."
   },
   "champs-elysees": {
     "name": "Champs-Élysées",
     "menu": "classics",
     "type": "brandy",
-    "icon": "🥃",
     "ingredients": [
       "1.5 oz Cognac",
       "1/2 oz Green Chartreuse",
@@ -884,13 +840,12 @@
       "Strain into a chilled coupe glass.",
       "Garnish with a lemon twist."
     ],
-    "description": "A 1920s Parisian classic that's essentially a Sidecar with Green Chartreuse replacing the orange liqueur. The herbal complexity of Chartreuse elevates cognac's warmth with bright citrus balance."
+    "description": "A Sidecar with Chartreuse instead of Cointreau."
   },
   "persian-garden": {
     "name": "Persian Garden",
-    "menu": "pomegranate",
-    "type": "spritz",
-    "icon": "🍾",
+    "menu": "seasonal",
+    "type": "other",
     "ingredients": [
       "1/2 oz Campari",
       "1 oz St. Germain",
@@ -907,32 +862,12 @@
       "Stir gently to combine.",
       "Garnish with a lemon twist."
     ],
-    "description": "A more complex take on the elderflower spritz — Campari adds bitterness and depth, grenadine deepens the sweetness, and fresh pomegranate juice keeps it bright. Built over ice in a wine glass."
-  },
-  "foreign-lands": {
-    "name": "Foreign Lands",
-    "menu": "pomegranate",
-    "type": "sherry",
-    "icon": "🍸",
-    "ingredients": [
-      "1 oz Lustau East India Sherry",
-      "3/4 oz Campari",
-      "3/4 oz Pomegranate juice",
-      "2 dashes Orange/golden bitters"
-    ],
-    "instructions": [
-      "Add all ingredients to a mixing glass with ice.",
-      "Stir until well-chilled.",
-      "Strain into a chilled coupe glass.",
-      "Express an orange peel over the top."
-    ],
-    "description": "A low-ABV Negroni riff built on sherry instead of gin. Campari's bitterness plays against the nutty richness of Lustau East India, with pomegranate in place of sweet vermouth. Stirred, not shaken — the texture is the point."
+    "description": "An elderflower spritz with Campari and pomegranate."
   },
   "persephone": {
     "name": "Persephone",
-    "menu": "pomegranate",
-    "type": "tequila",
-    "icon": "🍸",
+    "menu": "seasonal",
+    "type": "tequila-mezcal",
     "ingredients": [
       "1.5 oz Reposado tequila",
       "3/4 oz St. Germain",
@@ -946,13 +881,12 @@
       "Double strain into a chilled coupe glass.",
       "Express a lime peel over the top."
     ],
-    "description": "Named for the goddess who traded the eternal spring for six pomegranate seeds. Reposado's oak warmth meets the floral sweetness of elderflower and the tart pull of pomegranate — two worlds in one glass."
+    "description": "Tequila, elderflower and pomegranate. Named for the goddess who ate the seeds."
   },
-  "japanese-highball": {
+  "red-thread-of-fate": {
     "name": "Red Thread of Fate",
-    "menu": "pomegranate",
+    "menu": "seasonal",
     "type": "whiskey",
-    "icon": "🥃",
     "ingredients": [
       "2 oz Japanese whisky",
       "1/2 oz Pomegranate juice",
@@ -966,6 +900,6 @@
       "Top with soda water and stir gently.",
       "Garnish with a lemon twist."
     ],
-    "description": "A riff on the Japanese highball — clean, effervescent, and built to let the whisky speak. A measure of pomegranate juice and a squeeze of lemon add color and a quiet tartness without overcomplicating things."
+    "description": "A Japanese highball with pomegranate and lemon."
   }
 }
