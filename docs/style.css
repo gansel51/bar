@@ -108,11 +108,6 @@ header {
   border-bottom: 1px solid var(--oxblood);
 }
 
-header.no-logo {
-  top: 0;
-  padding-top: 0;
-}
-
 .seal-logo {
   display: block;
   width: var(--logo);
@@ -290,6 +285,7 @@ ol li {
 .beverage-item {
   display: grid;
   grid-template-columns: 11rem 1fr;
+  column-gap: 1.5rem;
   margin-top: 1.25rem;
 }
 

@@ -76,13 +76,11 @@
   /* ---------- Header and footer ---------- */
 
   function renderChrome(file) {
-    const home = file === 'index.html';
     document.body.prepend(
       el(
         'header',
-        { class: home && 'no-logo' },
-        // The home page shows the full logo instead.
-        !home && el('img', { src: 'images/logo-seal-240.webp', alt: 'The Tipsy Griffin', class: 'seal-logo' }),
+        {},
+        el('img', { src: 'images/logo-seal-240.webp', alt: 'The Tipsy Griffin', class: 'seal-logo' }),
         el(
           'nav',
           { 'aria-label': 'Menus' },
